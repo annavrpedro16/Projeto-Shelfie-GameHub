@@ -163,6 +163,8 @@
   }
   .heroCover {
     height: 260px;
+    width: 100%;
     max-width: 200px;
+    justify-self: center; /* centraliza a capa no celular */
   }
 }

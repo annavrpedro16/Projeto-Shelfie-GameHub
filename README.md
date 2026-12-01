@@ -7,7 +7,7 @@ Um Game Hub feito em React para o projeto final da capacitação CP2eJr 2026.2: 
 - **Início**: jogo em destaque (com setas para trocar), lançamentos, mais populares e categorias.
 - **Catálogo**: cards com capa, 2 gêneros e nota; busca pelo nome, filtro por gênero, ordenação e "Carregar mais".
 - **Página do jogo**: capa, nome, descrição, gêneros, plataformas, avaliação, galeria com 3 imagens e o botão "Adicionar à biblioteca".
-- **Biblioteca**: os jogos separados em prateleiras (Jogando agora, Quero jogar, Zerados). Para mudar o status, escolha direto na lista da etiqueta do jogo ou arraste o jogo para outra prateleira.
+- **Biblioteca**: os jogos separados em prateleiras (Jogando agora, Quero jogar, Zerados). Para mudar o status, escolha direto na lista da etiqueta do jogo ou arraste o jogo para outra prateleira (no celular, arraste com o dedo pela alça ⠿ no canto da capa).
 - **Lista de desejos**: jogos salvos para depois.
 - **Conta**: login simples pelo círculo do menu (nome, e-mail e senha). É só visual: não há servidor, e nada fica salvo depois de recarregar a página.
 

@@ -33,11 +33,38 @@
   cursor: pointer;
 }
 
-.draggable {
+.draggable,
+.dragging {
+  position: relative;
   cursor: grab;
 }
 .draggable:active {
   cursor: grabbing;
+}
+.dragging {
+  opacity: 0.5;
+}
+
+.handle {
+  display: none;
+}
+@media (hover: none) {
+  .handle {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--trilho);
+    color: var(--ouro);
+    font-size: 1.3rem;
+    touch-action: none; 
+  }
 }
 
 .dropZone,

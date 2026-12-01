@@ -18,8 +18,8 @@ export function Library({
   onNavigate,
 }) {
   const [dropTarget, setDropTarget] = useState(null);
+  const [touchedGame, setTouchedGame] = useState(null); 
 
-  // Arrastar e soltar
   function handleDragStart(event, gameId) {
     event.dataTransfer.setData("text/plain", gameId);
   }
@@ -42,6 +42,27 @@ export function Library({
     setDropTarget(null);
   }
 
+  function statusUnderFinger(touch) {
+    const element = document.elementFromPoint(touch.clientX, touch.clientY);
+    const zone = element && element.closest("[data-status]");
+    return zone ? zone.dataset.status : null;
+  }
+
+  function handleTouchMove(event) {
+    const touch = event.touches[0];
+    setDropTarget(statusUnderFinger(touch));
+
+    if (touch.clientY < 80) window.scrollBy(0, -12);
+    if (touch.clientY > window.innerHeight - 120) window.scrollBy(0, 12);
+  }
+
+  function handleTouchEnd(event, gameId) {
+    const statusId = statusUnderFinger(event.changedTouches[0]);
+    if (statusId) onMoveToStatus(gameId, statusId);
+    setDropTarget(null);
+    setTouchedGame(null);
+  }
+
   return (
     <div>
       <header className={styles.header}>
@@ -55,7 +76,7 @@ export function Library({
       {library.length > 0 && (
         <p className={styles.tip}>
           Dica: para mudar o status, escolha na lista da etiqueta ou arraste o
-          jogo para outra prateleira.
+          jogo para outra prateleira (no celular, segure a alça ⠿ da capa).
         </p>
       )}
 
@@ -67,6 +88,7 @@ export function Library({
         return (
           <div
             key={status.id}
+            data-status={status.id}
             className={
               dropTarget === status.id ? styles.dropActive : styles.dropZone
             }
@@ -85,11 +107,23 @@ export function Library({
               {findGames(ids).map((game) => (
                 <div
                   key={game.id}
-                  className={styles.draggable}
+                  className={
+                    touchedGame === game.id ? styles.dragging : styles.draggable
+                  }
                   draggable
                   onDragStart={(event) => handleDragStart(event, game.id)}
                   onDragEnd={() => setDropTarget(null)}
                 >
+                  {/* Alça para arrastar com o dedo */}
+                  <span
+                    className={styles.handle}
+                    aria-hidden="true"
+                    onTouchStart={() => setTouchedGame(game.id)}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={(event) => handleTouchEnd(event, game.id)}
+                  >
+                    ⠿
+                  </span>
                   <GameCard game={game} onOpen={onOpenGame}>
                     <select
                       className={styles.statusSelect}
